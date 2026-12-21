@@ -1,0 +1,19 @@
+fastapi
+uvicorn[standard]
+python-multipart
+pandas
+numpy
+scikit-learn==1.7.2
+joblib==1.5.3
+openpyxl
+shap
+xgboost==3.2.0
+httpx
+python-dotenv
+reportlab
+
+# Azure SQL persistence (Phase: DB/auth integration)
+sqlalchemy
+alembic
+pyodbc
+argon2-cffi

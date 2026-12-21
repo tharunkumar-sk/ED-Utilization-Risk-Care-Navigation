@@ -1,0 +1,302 @@
+:root {
+  color-scheme: light;
+
+  /* Soft blue-gray/off-white application background -- deliberately
+     cooler and more saturated than a neutral gray developer-tool
+     background, so the app reads as a healthcare product at a glance. */
+  --surface-page: #eef3f9;
+  --surface-card: #ffffff;
+  --surface-card-hover: #eaf2fa;
+  --surface-sunken: #e6eef7;
+  --surface-elevated: #ffffff;
+
+  --text-primary: #0e2438;
+  --text-secondary: #445a72;
+  --text-muted: #7890a6;
+  --text-on-accent: #ffffff;
+
+  --border: rgba(20, 62, 102, 0.12);
+  --border-strong: rgba(20, 62, 102, 0.22);
+  --gridline: #dce6f0;
+  --baseline: #b7c8db;
+
+  /* Primary -- deep healthcare/azure blue. */
+  --accent: #1868c9;
+  --accent-strong: #0c4a94;
+  --accent-bg: rgba(24, 104, 201, 0.1);
+
+  /* Secondary -- teal, the app's second brand color (buttons/accents
+     that need to read as "healthcare-forward action" without being the
+     primary blue). Deep navy is kept for gradient stops (header/hero). */
+  --teal: #0a9c93;
+  --teal-strong: #067068;
+  --teal-bg: rgba(10, 156, 147, 0.1);
+  --navy: #0a3866;
+
+  --status-good: #15803d;
+  --status-warning: #b45309;
+  --status-critical: #d9291b;
+  --status-good-bg: rgba(21, 128, 61, 0.12);
+  --status-warning-bg: rgba(180, 83, 9, 0.14);
+  --status-critical-bg: rgba(217, 41, 27, 0.12);
+
+  /* Explainability (SHAP) -- purple/indigo, reserved for the
+     explainability section's own identity accent (icon/heading), never
+     used for risk/safety semantics. */
+  --explainability: #7c3aed;
+  --explainability-bg: rgba(124, 58, 237, 0.1);
+
+  /* GenAI explanation -- teal/indigo accent, deliberately distinct from
+     both the accent-blue (primary actions) and explainability-purple, so
+     an AI-generated section is visually recognizable without looking
+     "magical" or authoritative. */
+  --genai: #0d8f89;
+  --genai-bg: rgba(13, 143, 137, 0.1);
+
+  --cat-1: #1868c9;
+  --cat-2: #e07b1a;
+  --cat-3: #0a9c93;
+
+  /* Semantic aliases -- Section 22's named design-system tokens, layered
+     on top of the underlying palette above rather than duplicating
+     color values. */
+  --background: var(--surface-page);
+  --surface: var(--surface-card);
+  --primary: var(--accent);
+  --risk-low: var(--status-good);
+  --risk-low-bg: var(--status-good-bg);
+  --risk-moderate: var(--status-warning);
+  --risk-moderate-bg: var(--status-warning-bg);
+  --risk-high: var(--status-critical);
+  --risk-high-bg: var(--status-critical-bg);
+  --safety-clear: var(--status-good);
+  --safety-clear-bg: var(--status-good-bg);
+  --safety-caution: var(--status-warning);
+  --safety-caution-bg: var(--status-warning-bg);
+  --safety-override: var(--status-critical);
+  --safety-override-bg: var(--status-critical-bg);
+  --explainability-accent: var(--explainability);
+  --genai-accent: var(--genai);
+
+  /* Data-source identity accents (upload cards / data-sources strip) --
+     purely categorical (which dataset is this), never reused for a
+     risk/safety/navigation meaning. Blue / teal / violet, distinct
+     from each other and from the semantic good/warning/critical colors. */
+  --dataset-members: var(--accent);
+  --dataset-members-bg: var(--accent-bg);
+  --dataset-ed: var(--teal);
+  --dataset-ed-bg: var(--teal-bg);
+  --dataset-care: #7c4dc4;
+  --dataset-care-bg: rgba(124, 77, 196, 0.1);
+
+  /* Navigation destination family -- each destination gets its own
+     documented hue rather than one blue->violet ramp, matching the
+     product's explicit semantic mapping (Primary Care=blue, Urgent
+     Care=orange, Telehealth=cyan/teal, Care Management=violet).
+     "No proactive navigation" is deliberately neutral slate (absence of
+     a destination, not a category to draw the eye). */
+  --nav-primary-care: #1868c9;
+  --nav-urgent-care: #e07b1a;
+  --nav-telehealth: #0aa39a;
+  --nav-care-management: #6a4fd9;
+  --nav-none: #7c8ba0;
+
+  --chart-grid: var(--gridline);
+
+  /* SHAP direction (Why Flagged diverging bars) -- deliberately its OWN
+     warm/cool pair, distinct from --risk-high/--risk-low, so a factor
+     that increased/decreased the estimate reads as an EXPLANATION detail
+     (its own visual identity, alongside --explainability) rather than as
+     a second risk-tier badge. Math/values are untouched -- color only. */
+  --shap-increase: #e0523f;
+  --shap-decrease: #2f6fd1;
+
+  /* Strategic gradients -- used sparingly (primary CTA, AI/explainability
+     accents, app identity, selected analytics segment), never as a full
+     card background. --gradient-header is the deep navy -> blue -> teal
+     brand sweep reserved for the top application accent bar and hero
+     surfaces; --gradient-primary (blue -> teal) is for primary buttons/
+     KPI accents -- two related but distinct strengths of the same idea. */
+  --gradient-primary: linear-gradient(135deg, var(--accent), var(--teal));
+  --gradient-ai: linear-gradient(135deg, var(--genai), var(--explainability));
+  --gradient-brand: linear-gradient(135deg, var(--accent), var(--explainability));
+  --gradient-header: linear-gradient(115deg, var(--navy) 0%, var(--accent) 55%, var(--teal) 100%);
+
+  --shadow-sm: 0 1px 2px rgba(14, 36, 56, 0.07);
+  --shadow-md: 0 10px 28px rgba(14, 36, 56, 0.1);
+  --shadow-lg: 0 26px 68px rgba(14, 36, 56, 0.18);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+
+  /* Spacing scale -- 4px base unit. */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 32px;
+  --space-8: 40px;
+
+  --transition-fast: 150ms ease;
+  --transition-base: 200ms ease;
+  --transition-slow: 250ms ease;
+
+  --content-max-width: 1360px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+
+    /* Deep navy-black, not pure #000 -- four distinct elevation tiers
+       (page < sunken < card < elevated) so stacked surfaces (page ->
+       card -> workspace panel -> its own header) are still readable as
+       layers without relying on shadow alone. Every tier carries a
+       faint blue tint rather than neutral charcoal. */
+    --surface-page: #08131f;
+    --surface-card: #0e1f31;
+    --surface-card-hover: #14293d;
+    --surface-sunken: #0a1826;
+    --surface-elevated: #172c42;
+
+    --text-primary: #edf3fa;
+    --text-secondary: #a7bcd4;
+    --text-muted: #7590aa;
+    --text-on-accent: #ffffff;
+
+    --border: rgba(151, 197, 250, 0.14);
+    --border-strong: rgba(151, 197, 250, 0.24);
+    --gridline: #1d3450;
+    --baseline: #2a4a68;
+
+    --accent: #529cf0;
+    --accent-strong: #8cc4f8;
+    --accent-bg: rgba(82, 156, 240, 0.16);
+
+    --teal: #2fd4c6;
+    --teal-strong: #6ee6db;
+    --teal-bg: rgba(47, 212, 198, 0.15);
+    --navy: #0a2740;
+
+    --status-good: #38d581;
+    --status-warning: #f5a83f;
+    --status-critical: #f4574d;
+    --status-good-bg: rgba(56, 213, 129, 0.15);
+    --status-warning-bg: rgba(245, 168, 63, 0.16);
+    --status-critical-bg: rgba(244, 87, 77, 0.17);
+
+    --explainability: #b18cf7;
+    --explainability-bg: rgba(177, 140, 247, 0.15);
+
+    --genai: #37d6cb;
+    --genai-bg: rgba(55, 214, 203, 0.14);
+
+    --cat-1: #529cf0;
+    --cat-2: #f0a25c;
+    --cat-3: #3fd0a1;
+
+    --dataset-ed: var(--teal);
+    --dataset-ed-bg: var(--teal-bg);
+    --dataset-care: #b391f5;
+    --dataset-care-bg: rgba(179, 145, 245, 0.15);
+
+    --nav-primary-care: #529cf0;
+    --nav-urgent-care: #f2984f;
+    --nav-telehealth: #35d0c3;
+    --nav-care-management: #a793f5;
+    --nav-none: #85a0ba;
+
+    --shap-increase: #f2766a;
+    --shap-decrease: #529cf0;
+
+    --gradient-primary: linear-gradient(135deg, var(--accent), var(--teal));
+    --gradient-ai: linear-gradient(135deg, var(--genai), var(--explainability));
+    --gradient-brand: linear-gradient(135deg, var(--accent), var(--explainability));
+    --gradient-header: linear-gradient(115deg, var(--navy) 0%, var(--accent) 55%, var(--teal) 100%);
+
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.5);
+    --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.5);
+    --shadow-lg: 0 26px 68px rgba(0, 0, 0, 0.55);
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --surface-page: #08131f;
+  --surface-card: #0e1f31;
+  --surface-card-hover: #14293d;
+  --surface-sunken: #0a1826;
+  --surface-elevated: #172c42;
+
+  --text-primary: #edf3fa;
+  --text-secondary: #a7bcd4;
+  --text-muted: #7590aa;
+  --text-on-accent: #ffffff;
+
+  --border: rgba(151, 197, 250, 0.14);
+  --border-strong: rgba(151, 197, 250, 0.24);
+  --gridline: #1d3450;
+  --baseline: #2a4a68;
+
+  --accent: #529cf0;
+  --accent-strong: #8cc4f8;
+  --accent-bg: rgba(82, 156, 240, 0.16);
+
+  --teal: #2fd4c6;
+  --teal-strong: #6ee6db;
+  --teal-bg: rgba(47, 212, 198, 0.15);
+  --navy: #0a2740;
+
+  --status-good: #38d581;
+  --status-warning: #f5a83f;
+  --status-critical: #f4574d;
+  --status-good-bg: rgba(56, 213, 129, 0.15);
+  --status-warning-bg: rgba(245, 168, 63, 0.16);
+  --status-critical-bg: rgba(244, 87, 77, 0.17);
+
+  --explainability: #b18cf7;
+  --explainability-bg: rgba(177, 140, 247, 0.15);
+
+  --genai: #37d6cb;
+  --genai-bg: rgba(55, 214, 203, 0.14);
+
+  --cat-1: #529cf0;
+  --cat-2: #f0a25c;
+  --cat-3: #3fd0a1;
+
+  --dataset-ed: var(--teal);
+  --dataset-ed-bg: var(--teal-bg);
+  --dataset-care: #b391f5;
+  --dataset-care-bg: rgba(179, 145, 245, 0.15);
+
+  --nav-primary-care: #529cf0;
+  --nav-urgent-care: #f2984f;
+  --nav-telehealth: #35d0c3;
+  --nav-care-management: #a793f5;
+  --nav-none: #85a0ba;
+
+  --shap-increase: #f2766a;
+  --shap-decrease: #529cf0;
+
+  --gradient-primary: linear-gradient(135deg, var(--accent), var(--teal));
+  --gradient-ai: linear-gradient(135deg, var(--genai), var(--explainability));
+  --gradient-brand: linear-gradient(135deg, var(--accent), var(--explainability));
+  --gradient-header: linear-gradient(115deg, var(--navy) 0%, var(--accent) 55%, var(--teal) 100%);
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 26px 68px rgba(0, 0, 0, 0.55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
